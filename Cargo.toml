@@ -1,0 +1,43 @@
+[package]
+name = "laravel-localization"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Localization for Laravel Rust: translations, ICU plural rules, locale detection, localized validation messages, and translated routes"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/RanaMoizHaider/laravel-localization"
+keywords = ["laravel", "i18n", "l10n", "translation", "localization"]
+categories = ["internationalization", "localization", "web-programming"]
+# `tests/app.rs` needs `laravel-money`, which is a sibling crate, so it stays in the repository.
+include = ["src/**/*", "tests/**/*", "!tests/app.rs", "resources/**/*", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[features]
+default = ["minijinja", "inertia"]
+# Adds the `t`, `tc`, `locale`, and `dir` functions and the `number` filter to MiniJinja views.
+minijinja = ["laravel-rust/minijinja"]
+# Adds `inertia::shared`, which shares the locale and translations with Inertia pages.
+inertia = ["laravel-rust/inertia"]
+
+[dependencies]
+laravel-rust = { version = "^0.1.1", default-features = false }
+tokio = { version = "1", default-features = false, features = ["rt"] }
+icu_locale = "2"
+icu_plurals = "2"
+icu_decimal = { version = "2", features = ["alloc"] }
+fixed_decimal = "0.7"
+# Makes ICU4X data pointers atomically reference counted, so plural rules and number formatters are
+# `Send + Sync` and can be shared by a multi-threaded server.
+icu_provider = { version = "2", features = ["sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+
+[dev-dependencies]
+# Checks that its validation messages are the ones this package translates.
+laravel-money = { path = "../laravel-money" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]

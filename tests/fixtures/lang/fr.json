@@ -1,0 +1,5 @@
+{
+  "Welcome to our site": "Bienvenue sur notre site",
+  "nav": { "home": "Accueil" },
+  "apples": { "one": ":count pomme", "many": ":count de pommes", "other": ":count pommes" }
+}

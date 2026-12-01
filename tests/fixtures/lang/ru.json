@@ -1,0 +1,3 @@
+{
+  "apples": { "one": ":count яблоко", "few": ":count яблока", "many": ":count яблок", "other": ":count яблока" }
+}

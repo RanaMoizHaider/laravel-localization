@@ -1,0 +1,5 @@
+{
+  "Welcome to our site": "Welcome to our site",
+  "nav": { "home": "Home", "about": "About us" },
+  "apples": { "=0": "No apples", "one": ":count apple", "other": ":count apples" }
+}

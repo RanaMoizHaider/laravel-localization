@@ -1,0 +1,4 @@
+{
+  "greeting": "Bonjour, :name !",
+  "items": { "one": ":count article", "many": ":count d’articles", "other": ":count articles" }
+}
