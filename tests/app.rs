@@ -1,6 +1,8 @@
 //! The package inside a real application: detection, cookies, validation messages, views, and routes.
 
+#[cfg(feature = "minijinja")]
 use std::path::{Path, PathBuf};
+#[cfg(feature = "minijinja")]
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
@@ -12,6 +14,7 @@ use laravel::http::{Json, Redirect};
 use laravel::routing::Router;
 use laravel::testing::MakesHttpRequests;
 use laravel::validation::{Valid, Validate};
+#[cfg(feature = "minijinja")]
 use laravel::view::{data, view};
 use laravel_localization::{
     Locale, LocalizationExt, LocalizedRoutes, Scope, Source, current_locale, locale, redirect_to_locale, trans_choice,
@@ -650,10 +653,13 @@ async fn an_application_can_teach_it_a_message_of_its_own_rule() {
 
 // ---------------------------------------------------------------------------- views
 
+#[cfg(feature = "minijinja")]
 static COUNTER: AtomicUsize = AtomicUsize::new(0);
 
+#[cfg(feature = "minijinja")]
 struct Root(PathBuf);
 
+#[cfg(feature = "minijinja")]
 impl Root {
     fn new(template: &str) -> Self {
         let path = std::env::temp_dir().join(format!(
@@ -669,12 +675,14 @@ impl Root {
     }
 }
 
+#[cfg(feature = "minijinja")]
 impl Drop for Root {
     fn drop(&mut self) {
         let _ = std::fs::remove_dir_all(&self.0);
     }
 }
 
+#[cfg(feature = "minijinja")]
 fn pages(root: &Path) -> Application {
     Application::configure()
         .replace_env(Env::from_iter([("APP_BASE_PATH", root.to_str().unwrap()), ("APP_DEBUG", "false")]))
@@ -690,6 +698,7 @@ fn pages(root: &Path) -> Application {
         .create()
 }
 
+#[cfg(feature = "minijinja")]
 #[tokio::test]
 async fn views_translate_and_know_the_direction() {
     let root = Root::new(
