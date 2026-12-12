@@ -33,12 +33,12 @@ assert_eq!(translator.choice(&ru, "apples", 5, ()), "5 яблок");
 - **Views and Inertia.** `t()`, `tc()`, and `number` in MiniJinja templates, and translations shared with Inertia pages.
 - **Safe with untrusted input.** Locale tags, `Accept-Language` headers, translation files, and the matching of validation messages are all bounded.
 
-> **Status:** early. It is built against `laravel-rust 0.1.1`, which is itself new, so expect the API to move with the framework.
+> **Status:** early. It is built against `laravel-rust 0.3`, which is itself new, so expect the API to move with the framework.
 
 ## Requirements
 
 - Rust 1.99 or newer (the framework's own requirement)
-- `laravel-rust ^0.1.1`
+- `laravel-rust ^0.3`
 
 ## Installation
 
@@ -437,7 +437,7 @@ Translating never fails: a missing key returns the key. Errors come from the edg
 - **No date or currency formatting yet.** Numbers are formatted with the visitor's conventions; dates and money are not. To format an amount of money, round it with `laravel-money` and write the number with `Translator::number`.
 - **No translated model attributes.** Storing a model's own fields in several languages, as `spatie/laravel-translatable` does, is not part of this package.
 - **Bundled languages are Spanish, French, and German.** Other languages work, and fall back to English for the validation messages you don't translate.
-- **Validation translation depends on the framework's wording.** It recognises the English messages of `laravel-rust 0.1.x`. A newer framework that rewords a message would need a matching update here, until the framework offers a message catalog to hook into.
+- **Validation translation depends on the framework's wording.** It recognises the English messages of `laravel-rust 0.3.x`. A newer framework that rewords a message would need a matching update here, until the framework offers a message catalog to hook into.
 
 ## Testing
 
