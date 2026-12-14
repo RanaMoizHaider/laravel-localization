@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  lint:
+    name: Format and lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out laravel-localization
+        uses: actions/checkout@v4
+        with:
+          path: laravel-localization
+
+      - name: Check out laravel-money
+        uses: actions/checkout@v4
+        with:
+          repository: RanaMoizHaider/laravel-money
+          path: laravel-money
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Check formatting
+        run: cargo fmt --check
+        working-directory: laravel-localization
+
+      - name: Run Clippy
+        run: cargo clippy --all-targets --all-features -- -D warnings
+        working-directory: laravel-localization
+
+  test:
+    name: Test (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: no default features
+            args: --no-default-features
+          - name: minijinja
+            args: --no-default-features --features minijinja
+          - name: inertia
+            args: --no-default-features --features inertia
+          - name: default features
+            args: ""
+          - name: all features
+            args: --all-features
+    steps:
+      - name: Check out laravel-localization
+        uses: actions/checkout@v4
+        with:
+          path: laravel-localization
+
+      - name: Check out laravel-money
+        uses: actions/checkout@v4
+        with:
+          repository: RanaMoizHaider/laravel-money
+          path: laravel-money
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run tests
+        run: cargo test ${{ matrix.args }}
+        working-directory: laravel-localization
+
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out laravel-localization
+        uses: actions/checkout@v4
+        with:
+          path: laravel-localization
+
+      - name: Check out laravel-money
+        uses: actions/checkout@v4
+        with:
+          repository: RanaMoizHaider/laravel-money
+          path: laravel-money
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build documentation
+        run: cargo doc --no-deps --all-features
+        working-directory: laravel-localization
+        env:
+          RUSTDOCFLAGS: -D warnings
