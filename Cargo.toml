@@ -34,8 +34,9 @@ serde_json = "1"
 
 
 [dev-dependencies]
-# Checks that its validation messages are the ones this package translates.
-laravel-money = { path = "../laravel-money", version = "0.1.1", default-features = false, features = ["sqlite"] }
+# Checks that its validation messages are the ones this package translates. Version 0.2.0 is
+# the first `laravel-money` release built for `laravel-rust` 0.3.
+laravel-money = { path = "../laravel-money", version = "0.2.0", default-features = false, features = ["sqlite"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
 
 [package.metadata.docs.rs]
