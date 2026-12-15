@@ -1,0 +1,47 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  crates-io:
+    name: Publish to crates.io
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out laravel-localization
+        uses: actions/checkout@v4
+        with:
+          path: laravel-localization
+
+      # `tests/app.rs` uses laravel-money through a sibling path dependency. Cargo needs that path
+      # while verifying the packaged crate, even though the test itself is excluded from the package.
+      # The published dependency is laravel-money 0.2.0, the first release built for laravel-rust 0.3.
+      - name: Check out laravel-money
+        uses: actions/checkout@v4
+        with:
+          repository: RanaMoizHaider/laravel-money
+          path: laravel-money
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Check that the tag matches the crate version
+        working-directory: laravel-localization
+        run: |
+          manifest_version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)"
+          tag_version="${GITHUB_REF_NAME#v}"
+          test "$manifest_version" = "$tag_version"
+
+      - name: Publish
+        working-directory: laravel-localization
+        run: cargo publish --token "$CARGO_REGISTRY_TOKEN"
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}

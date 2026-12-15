@@ -1,6 +1,6 @@
 [package]
 name = "laravel-localization"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 description = "Localization for Laravel Rust: translations, ICU plural rules, locale detection, localized validation messages, and translated routes"
@@ -34,8 +34,9 @@ serde_json = "1"
 
 
 [dev-dependencies]
-# Checks that its validation messages are the ones this package translates.
-laravel-money = { path = "../laravel-money", default-features = false, features = ["sqlite"] }
+# Checks that its validation messages are the ones this package translates. Version 0.2.0 is
+# the first `laravel-money` release built for `laravel-rust` 0.3.
+laravel-money = { path = "../laravel-money", version = "0.2.0", default-features = false, features = ["sqlite"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
 
 [package.metadata.docs.rs]
